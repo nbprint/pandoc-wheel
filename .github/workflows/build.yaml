@@ -17,7 +17,6 @@ permissions:
 
 jobs:
   build:
-<<<<<<< before updating
     name: build (${{ matrix.os }}, ${{ matrix.python-version }}, ${{ matrix.cibuildwheel }})
     runs-on: ${{ matrix.os }}
     strategy:
@@ -50,14 +49,6 @@ jobs:
             cibuildwheel: "pyodide"
             platform: pyodide
             arch: wasm32
-=======
-    permissions:
-      contents: read
-      checks: write
-      pull-requests: write
-    runs-on: ubuntu-24.04
-
->>>>>>> after updating
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -116,39 +107,9 @@ jobs:
         if: matrix.os == 'macos-15'
         run: make coverage
 
-<<<<<<< before updating
       - name: Test source distribution
         if: matrix.os == 'macos-15'
-        uses: actions-ext/python/test-sdist@fb98dab1f2c7df3a66fa52c2bdf5525ec28b2c4e
-=======
-      - name: Upload test results (Python)
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
-        with:
-          name: test-results
-          path: junit.xml
-        if: always()
-
-      - name: Publish test results
-        uses: EnricoMi/publish-unit-test-result-action@da5b7be67623cd59bbbd1a0ce4f022050a55605f  # v2.26.0
-        with:
-          files: '**/junit.xml'
-
-      - name: Upload coverage
-        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32  # v7.2.0
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-
-      - name: Build distributions
-        run: make dist
-
-      - name: Test wheel
-        uses: actions-ext/python/test-wheel@bf990e4d74d241214e633019febd122150d7d679
-        with:
-          module: pandoc_wheel
-
-      - name: Test source distribution
         uses: actions-ext/python/test-sdist@bf990e4d74d241214e633019febd122150d7d679
->>>>>>> after updating
         with:
           module: pandoc_wheel
 
